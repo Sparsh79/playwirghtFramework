@@ -395,12 +395,12 @@ npm install --save-dev husky
 npx husky add .husky/pre-commit "npm run lint && npm run format:check && npm run typecheck"
 ```
 
-## 📚 Documentation
+## Documentation
 
 - **[CONFIGURATION.md](./CONFIGURATION.md)**: Detailed configuration guide
 - **README.md**: Quick start and overview (this file)
 
-## 🌐 Multi-Browser Testing
+## Multi-Browser Testing
 
 The framework supports testing across multiple browsers with simple commands:
 
