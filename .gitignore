@@ -1,0 +1,10 @@
+node_modules/
+test-results/
+playwright-report/
+reports/
+screenshots/
+videos/
+.env
+.env.*
+!.env.example
+package-lock.json
