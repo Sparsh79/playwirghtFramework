@@ -3,6 +3,7 @@ import { LoginPage } from '@pages/LoginPage';
 import { DashboardPage } from '@pages/DashboardPage';
 import { TestDataFactory } from '@fixtures/testDataFactory';
 import { users } from '@fixtures/types';
+import { GlobalExceptionHandler } from '../../src/exceptions/GlobalExceptionHandler';
 
 test.describe('Login Feature', () => {
   let loginPage: LoginPage;
@@ -16,11 +17,16 @@ test.describe('Login Feature', () => {
 
   test('TC01: Verify successful login with valid credentials', {
     tag: ['@smoke', '@critical']
-  }, async () => {
-    await loginPage.login(users.validUser.email, users.validUser.password);
-    
-    expect(await loginPage.isLoginSuccessful()).toBeTruthy();
-    expect(await dashboardPage.isWelcomeMessageVisible()).toBeTruthy();
+  }, async ({ page }) => {
+    try {
+      await loginPage.login(users.validUser.email, users.validUser.password);
+      
+      expect(await loginPage.isLoginSuccessful()).toBeTruthy();
+      expect(await dashboardPage.isWelcomeMessageVisible()).toBeTruthy();
+    } catch (error) {
+      GlobalExceptionHandler.handle(error, 'TC01: Verify successful login');
+      throw error;
+    }
   });
 
   test('TC02: Verify login fails with invalid credentials', {
