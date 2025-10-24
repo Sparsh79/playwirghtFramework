@@ -428,6 +428,12 @@ Browser selection is controlled by the `BROWSER` environment variable:
 - `safari`
 - `all`
 
+## Centralized Error Handling 
+
+This project uses a centralized error handling mechanism for all pages, helpers, and tests. This approach ensures consistent error logging, easier debugging, and better maintainability compared to traditional scattered try/catch error handling.
+
+For a detailed explanation of the workflow and benefits, see [CENTRALIZED_ERROR_HANDLING.md](CENTRALIZED_ERROR_HANDLING.md).
+
 ## Additional Resources
 
 - [Playwright Documentation](https://playwright.dev/docs/intro)
