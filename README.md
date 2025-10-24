@@ -344,7 +344,7 @@ npm run test:ui
 4. **Maintain independent test cases**
 5. **Clean up test data appropriately**
 
-## 🔧 Code Quality Tools
+## Code Quality Tools
 
 ### ESLint Configuration
 
