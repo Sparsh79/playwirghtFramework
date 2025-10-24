@@ -1,5 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { GlobalExceptionHandler } from '../exceptions/GlobalExceptionHandler';
+import { DashboardException } from '../exceptions/DashboardException';
 
 export class DashboardPage extends BasePage {
   private welcomeMessage: Locator;
@@ -20,15 +22,30 @@ export class DashboardPage extends BasePage {
   }
 
   async navigateToDashboard(): Promise<void> {
-    await this.navigate('/dashboard');
+    try {
+      await this.navigate('/dashboard');
+    } catch (error) {
+      GlobalExceptionHandler.handle(new DashboardException('Navigation to dashboard failed'), 'DashboardPage.navigateToDashboard');
+      throw error;
+    }
   }
 
   async getWelcomeMessage(): Promise<string | null> {
-    return await this.welcomeMessage.textContent();
+    try {
+      return await this.welcomeMessage.textContent();
+    } catch (error) {
+      GlobalExceptionHandler.handle(new DashboardException('Fetching welcome message failed'), 'DashboardPage.getWelcomeMessage');
+      throw error;
+    }
   }
 
   async isWelcomeMessageVisible(): Promise<boolean> {
-    return await this.welcomeMessage.isVisible();
+    try {
+      return await this.welcomeMessage.isVisible();
+    } catch (error) {
+      GlobalExceptionHandler.handle(new DashboardException('Checking welcome message visibility failed'), 'DashboardPage.isWelcomeMessageVisible');
+      throw error;
+    }
   }
 
   async getUserName(): Promise<string> {

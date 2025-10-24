@@ -1,5 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { GlobalExceptionHandler } from '../exceptions/GlobalExceptionHandler';
+import { LoginException } from '../exceptions/LoginException';
 
 export class LoginPage extends BasePage {
   private emailInput: Locator;
@@ -30,16 +32,26 @@ export class LoginPage extends BasePage {
   }
 
   async login(email: string, password: string): Promise<void> {
-    await this.emailInput.fill(email);
-    await this.passwordInput.fill(password);
-    await this.loginButton.click();
+    try {
+      await this.emailInput.fill(email);
+      await this.passwordInput.fill(password);
+      await this.loginButton.click();
+    } catch (error) {
+      GlobalExceptionHandler.handle(new LoginException('Login failed'), 'LoginPage.login');
+      throw error;
+    }
   }
 
   async loginWithRememberMe(email: string, password: string): Promise<void> {
-    await this.emailInput.fill(email);
-    await this.passwordInput.fill(password);
-    await this.rememberMeCheckbox.check();
-    await this.loginButton.click();
+    try {
+      await this.emailInput.fill(email);
+      await this.passwordInput.fill(password);
+      await this.rememberMeCheckbox.check();
+      await this.loginButton.click();
+    } catch (error) {
+      GlobalExceptionHandler.handle(new LoginException('Login with Remember Me failed'), 'LoginPage.loginWithRememberMe');
+      throw error;
+    }
   }
 
   async clickForgotPassword(): Promise<void> {
