@@ -1,5 +1,7 @@
 import { Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { GlobalExceptionHandler } from '../exceptions/GlobalExceptionHandler';
+import { ProfileException } from '../exceptions/ProfileException';
 
 interface ProfileData {
   firstName?: string;
@@ -37,7 +39,12 @@ export class ProfilePage extends BasePage {
   }
 
   async navigateToProfile(): Promise<void> {
-    await this.navigate('/profile');
+    try {
+      await this.navigate('/profile');
+    } catch (error) {
+      GlobalExceptionHandler.handle(new ProfileException('Navigation to profile failed'), 'ProfilePage.navigateToProfile');
+      throw error;
+    }
   }
 
   async updateProfile(profileData: ProfileData): Promise<void> {
